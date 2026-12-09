@@ -192,3 +192,12 @@ The following decisions were discussed and approved during implementation after 
 
 These decisions were approved before formal statistical analysis and were not based on KDM5D expression or KDM5C gene-effect values. External cell line documentation was reviewed by the AI assistant and verified by me.
 
+
+### Decision Log Addendum: Stage 7 (December 9, 2026)
+
+| Decision | Why | Raised by |
+|---|---|---|
+| Add Spearman correlation as a post-hoc sensitivity analysis. | The observed scatterplot contained a concentration of zero and near-zero expression values, and the gene-effect distribution contained extreme observations. Rank correlation provides a complementary assessment of the unadjusted association. | me |
+
+This analysis was approved after inspecting the observed data and Pearson results, despite the original optional analysis time cutoff. It does not replace Pearson correlation or change the primary lineage-adjusted regression hypothesis. Results from both correlation methods will be reported transparently.
+
