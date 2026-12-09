@@ -28,7 +28,7 @@ KDM5D mRNA expression will be the predictor, KDM5C Chronos gene-effect score wil
 
 The provided expression values and gene-effect scores will be retained on their original scales without further transformation.
 
-## 3. Data Processing and Quality Control
+## 3\. Data Processing and Quality Control
 
 1. Load the required columns using pandas and inspect dataset dimensions, identifiers, data types, and missing values.
 2. Retain expression profiles with `IsDefaultEntryForModel == "Yes"` to obtain one representative expression profile per model.
@@ -179,3 +179,16 @@ The Raised by column identifies who originally introduced each analytical decisi
 | Preliminary sample counts | Independently reproduce the AI-assisted feasibility estimates in CoCalc. | agent |
 
 At the end of planning, no formal hypothesis testing has been performed. The next step is to implement and independently verify the analysis in CoCalc.
+
+### Decision Log Addendum: Stage 4 (December 8, 2026)
+
+The following decisions were discussed and approved during implementation after inspecting the actual metadata.
+
+| Decision | Why | Raised by |
+|---|---|---|
+| Do not use TissueOrigin as a filtering criterion. | TissueOrigin was missing for all 640 male-derived conventional cell lines. The analysis relies on the human cancer model context of DepMap without imputing missing species annotations. Individual species annotations could not be verified through this field. | agent |
+| Review ambiguous primary disease annotations using OncotreeSubtype, OncotreeCode, and external cell line documentation. | Broad disease categories do not always accurately distinguish malignant from non-malignant models. | agent |
+| Exclude TE 130.T (ACH-003064) and retain the other 26 reviewed models. | Available documentation did not clearly establish the malignant origin of TE 130.T. Excluding this single model maintains consistency with the research question with minimal sample loss. | agent |
+
+These decisions were approved before formal statistical analysis and were not based on KDM5D expression or KDM5C gene-effect values. External cell line documentation was reviewed by the AI assistant and verified by me.
+
